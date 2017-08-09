@@ -14,10 +14,11 @@ Due to the pre-release status of NGraph++, we also consider *only specific workl
 * **unsupported** - Platforms and workloads for which the project's developers will make no effort to support.  The project's build system may or may not explicitly reject attempts to build on such platforms.
 
 ## 2017 Q3 Supported Platforms and Workloads
-| Operating System | Compiler | Build Tool | Workload | Support Level |
-| ---------------- | -------- | ---------- | -------- | ------------- |
-| Ubuntu 14.04.5 | Clang 3.9 | CMake + Gnu Make | ResNet 50, Deep Speech 2 | fully supported
-| Mac OS X | clang (via current XCode) | CMake + Gnu Make | MNIST, ResNet 50, Deep Speech 2 | best effort
+| Operating System | Compiler | Build Tool | Host | Back-end | Workload | Support Level |
+| ---------------- | -------- | ---------- | ---- | -------- | -------- | ------------- |
+| Ubuntu 14.04.5 | Clang 3.9 | CMake + Gnu Make | 10.19.176.53 | Intel Architecture | ResNet 50, Deep Speech 2 | fully supported
+| Ubuntu 14.04.5 | Clang 3.9 | CMake + Gnu Make | ? | Lake Crest simulator | ResNet 50, Deep Speech 2 | fully supported
+| Mac OS X | clang (via current XCode) | CMake + Gnu Make | any | Intel Architecture | MNIST, ResNet 50, Deep Speech 2 | best effort
 
 # Bugs and Feature Requests
 Bugs and Feature Requests are represented in the usual fashion via Github Issues.  The usual rules regarding sensible bug reporting apply.

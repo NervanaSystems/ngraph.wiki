@@ -17,13 +17,13 @@ Due to the pre-release status of NGraph++, we also consider *only specific workl
 | Operating System | Compiler | Build Tool | Workload | Support Level |
 | ---------------- | -------- | ---------- | -------- | ------------- |
 | Ubuntu 14.04.5 | Clang 3.9 | CMake + Gnu Make | ResNet 50, Deep Speech 2 | fully supported
-| Mac OS X | clang (via current XCode) | CMake + Gnu Make | ResNet 50, Deep Speech 2 | best effort
+| Mac OS X | clang (via current XCode) | CMake + Gnu Make | MNIST, ResNet 50, Deep Speech 2 | best effort
 
 # Bugs and Feature Requests
 Bugs and Feature Requests are represented in the usual fashion via Github Issues.  The usual rules regarding sensible bug reporting apply.
 
 # Contributing Code
-These guidelines are loosely modeled on those used for [`private-ngraph`](https://github.com/NervanaSystems/private-ngraph/wiki/Contributing-Code).
+These guidelines are loosely modeled on [those used for `private-ngraph`](https://github.com/NervanaSystems/private-ngraph/wiki/Contributing-Code).
 
 Some things we do differently from the `private-ngraph` guidelines:
 - We currently have no mechanism for publishing branches in `private-ngraph-cpp` to a public repository.  Therefore, the convention regarding some branch names beginning with `dev/` isn't applicable.

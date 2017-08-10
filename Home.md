@@ -16,8 +16,8 @@ Due to the pre-release status of NGraph++, we also consider *only specific workl
 ## 2017 Q3 Supported Platforms and Workloads
 | Operating System | Compiler | Build Tool | Host | Back-end | Workload | Support Level |
 | ---------------- | -------- | ---------- | ---- | -------- | -------- | ------------- |
-| Ubuntu 14.04.5 | Clang 3.9 | CMake + Gnu Make | 10.19.176.53 | Intel Architecture | ResNet 50, Deep Speech 2 | fully supported
-| Ubuntu 14.04.5 | Clang 3.9 | CMake + Gnu Make | ? | Lake Crest simulator | ResNet 50, Deep Speech 2 | fully supported
+| Ubuntu 16.04 | Clang 3.9 | CMake 3.5.1 + Gnu Make | 10.19.176.53 | Intel Architecture | ResNet 50, Deep Speech 2 | fully supported
+| Ubuntu 16.04 | Clang 3.9 | CMake 3.5.1 + Gnu Make | ? | Lake Crest simulator | ResNet 50, Deep Speech 2 | fully supported
 | Mac OS X | clang (via current XCode) | CMake + Gnu Make | any | Intel Architecture | MNIST, ResNet 50, Deep Speech 2 | best effort
 
 # Bugs and Feature Requests

@@ -1,1 +1,1 @@
-testing
+[[my internal link|internal-ref]]

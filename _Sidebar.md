@@ -1,1 +1,1 @@
-[[my internal link|internal-ref]]
+[[my internal link|MNIST-MLP-Detailed-Dump]]

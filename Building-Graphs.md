@@ -6,11 +6,11 @@ A ValueType describes the type of a value:
 * TensorViewType(element_type, sequence<size_t>)
 * TupleType(sequence<ValueType>)
 
-An ValueDecl describes a Value. At a minimum, it includes the ValueType and a sequence of zero or more InputDecls, where each InputDecl is connected to a ValueDecl. A ValueDecl may also be associated with a value.
+A ValueDecl describes a Value. At a minimum, it includes the ValueType and a sequence of zero or more InputDecls, where each InputDecl is connected to a ValueDecl. A ValueDecl may also be associated with a value.
 
-Most (all?) ValueDecls are derived from the Op class.
+Most (all?) ValueDecls are derived from the BaseOp class.
 
-An Op is constructed from an execution scope, a sequence of ValueDecls, and any additional parameters specific to the kind of Op. The execution scope is the function being defined (see below). Each ValueDecl is associated with its respective InputDecl. The types of the inputs must be consistent for the Op (for example, the inputs of a binary elementwise op must have the same type) and are used to compute the ValueType for the output. All ValueDecls must be in scope, as determined by the scope.
+An op is constructed from an execution scope, a sequence of ValueDecls, and any additional parameters specific to the kind of op. The execution scope is the function being defined (see below). Each ValueDecl is associated with its respective InputDecl. The types of the inputs must be consistent for the op (for example, the inputs of a BinaryElementwiseOp must have the same type) and are used to compute the ValueType for the output. All ValueDecls must be in scope, as determined by the scope.
 
 There are some special ops:
 

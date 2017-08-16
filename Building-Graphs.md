@@ -1,14 +1,67 @@
-An ngraph values can be:
+This is a description of building a description of an ngraph function using a C++ library. It is very easy to confuse C++ terms with their counterparts in the ngraph function and the C++ representations of those counterparts.
+
+The ngraph functions we are describing produce a value from zero or more input values, so we begin with the descriptions of these values, which we will call ngraph values. 
+
+Abstractly, an ngraph value can be:
 * a tensor view,
 * a tuple of 0 or more ngraph values.
 
-A ValueType describes the type of a value:
-* TensorViewType(element_type, sequence<size_t>)
-* TupleType(sequence<ValueType>)
+It is very tempting to define a C++ class for an ngraph value, but it would not be a class that we actually used for anything because our goal is to turn the ngraph function into code that uses native C++ values like arrays. But, for illustration only, it would look like:
 
-A ValueDecl describes a Value. At a minimum, it includes the ValueType and a sequence of zero or more InputDecls, where each InputDecl is connected to a ValueDecl. A ValueDecl may also be associated with a value.
+    class Value
+    {
+    };
 
-Most (all?) ValueDecls are derived from the BaseOp class.
+    class TensorView : public Value
+    {
+    };
+
+    class Tuple : public Value
+    {
+       list<shared_ptr<Value> > m_elts;
+    }
+
+Although we do not need ngraph values in C++, we do need classes that describe the ngraph values. These descriptions include an ngraph type, which is like an API for the value, plus additional information about how that API is implemented. Some of this information may not be filled in until after graph building.
+
+The types are something like this:
+
+    class ValueType
+    {
+    };
+
+    class TensorViewType : public ValueType
+    {
+      ElementType m_element_type;
+      list<size_t> m_shape;
+    };
+
+    class TupleType : public ValueType
+    {
+        list<shared_ptr<ValueType> > m_element_types;
+    };
+
+The actual classes include ways to branch based on whether a ValueType is a TupleType or a TensorViewType.
+
+We use descriptors to represent values that would appear in a function's execution.
+
+    class ValueDescriptor
+    {
+      virtual ValueType value_type() const = 0;
+    };
+
+    class TensorViewDescriptor : public ValueDescriptor
+    {
+      virtual TensorDescriptor tensor() const;
+      TensorViewType value_type() const override;
+    };
+
+    class TupleDescriptor : public ValueDescriptor
+    {
+      TupleType value_type() const override;
+      list<shared_ptr<ValueDescriptor> > m_element_descriptors;
+    };
+
+Most (all?) ValueDescriptors are are ops, so the BaseOp class is derived from ValueDescriptor.
 
 An op is constructed from an execution scope, a sequence of ValueDecls, and any additional parameters specific to the kind of op. The execution scope is the function being defined (see below). Each ValueDecl is associated with its respective InputDecl. The types of the inputs must be consistent for the op (for example, the inputs of a BinaryElementwiseOp must have the same type) and are used to compute the ValueType for the output. All ValueDecls must be in scope, as determined by the scope.
 
@@ -18,7 +71,7 @@ There are some special ops:
 
 GetOp(scope, {tuple}, index) accesses the specified value in the tuple.
 
-ParameterOp(scope, index) is a ValueDecl for the corresponding parameter of the scope definition.
+ParameterOp(scope, index) is a ValueDescriptor for the corresponding parameter of the scope definition.
 
 ReturnOp(scope, {arg}) makes arg the return value from the scope.
 

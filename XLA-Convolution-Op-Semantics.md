@@ -1,4 +1,9 @@
-### Setting
+## References
+
+1. `HloInstruction` have a [`ConvolutionDimensionNumbers`](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/compiler/xla/service/hlo_instruction.h#L981), used for tagging the input / filter / output  of the convolution op especially
+2. Protobuf for [`ConvolutionDimensionNumbers`](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/compiler/xla/xla_data.proto#L394)
+
+## Settings
 ```python
 import tensorflow as tf
 import numpy as np
@@ -9,7 +14,7 @@ filter_height, filter_width = 3, 3
 in_channels, out_channels = 3, 4
 ```
 
-### Experiment 1: NHWC
+## Experiment 1: NHWC
 ```python
 x = tf.placeholder(tf.float32, shape=(batch, in_height, in_width, in_channels))
 w = tf.placeholder(tf.float32, shape=(filter_height, filter_width, in_channels, out_channels))
@@ -33,7 +38,7 @@ notice the
 dim_labels=b01f_01io->b01f
 ```
 
-### Experiment 2: NCHW
+## Experiment 2: NCHW
 ```python
 x = tf.placeholder(tf.float32, shape=(batch, in_channels, in_height, in_width))
 w = tf.placeholder(tf.float32, shape=(filter_height, filter_width, in_channels, out_channels))
@@ -55,5 +60,5 @@ cluster_5[_XlaCompiledKernel=true,_XlaNumConstantArgs=0,_XlaNumResourceArgs=0].v
 notice the
 ```dim_labels=bf01_01io->bf01```
 
-### Conclusion
+## Conclusion
 XLA Conv Op does has a parameter specifying the `input` / `filter` and `output` role ordering

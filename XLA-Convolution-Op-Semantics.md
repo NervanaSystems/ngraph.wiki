@@ -2,6 +2,7 @@
 
 1. `HloInstruction` have a [`ConvolutionDimensionNumbers`](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/compiler/xla/service/hlo_instruction.h#L981), used for tagging the input / filter / output  of the convolution op especially
 2. Protobuf for [`ConvolutionDimensionNumbers`](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/compiler/xla/xla_data.proto#L394)
+3. [The `ToString` method](https://github.com/NervanaSystems/ngraph-tensorflow/blob/develop/tensorflow/compiler/xla/service/hlo_instruction.cc#L2391), shows how ```dim_labels=bf01_01io->bf01``` is generated
 
 ## Settings
 ```python

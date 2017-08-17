@@ -18,8 +18,8 @@ It is very tempting to define a C++ class for an ngraph value, but it would not 
 
     class Tuple : public Value
     {
-       list<shared_ptr<Value> > m_elts;
-    }
+       vector<shared_ptr<Value> > m_elts;
+    };
 
 Although we do not need ngraph values in C++, we do need classes that describe the ngraph values. These descriptions include an ngraph type, which is like an API for the value, plus additional information about how that API is implemented. Some of this information may not be filled in until after graph building.
 
@@ -37,7 +37,7 @@ The types are something like this:
 
     class TupleType : public ValueType
     {
-        list<shared_ptr<ValueType> > m_element_types;
+        vector<shared_ptr<ValueType> > m_element_types;
     };
 
 The actual classes include ways to branch based on whether a ValueType is a TupleType or a TensorViewType.
@@ -58,7 +58,7 @@ We use descriptors to represent values that would appear in a function's executi
     class TupleDescriptor : public ValueDescriptor
     {
       TupleType value_type() const override;
-      list<shared_ptr<ValueDescriptor> > m_element_descriptors;
+      vector<shared_ptr<ValueDescriptor> > m_element_descriptors;
     };
 
 Most (all?) ValueDescriptors are are ops, so the BaseOp class is derived from ValueDescriptor.

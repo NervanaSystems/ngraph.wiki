@@ -46,18 +46,18 @@ We use descriptors to represent values that would appear in a function's executi
 
     class ValueDescriptor
     {
-      virtual ValueType value_type() const = 0;
+      virtual shared_ptr<ValueType> value_type() const = 0;
     };
 
     class TensorViewDescriptor : public ValueDescriptor
     {
-      virtual TensorDescriptor tensor() const;
-      TensorViewType value_type() const override;
+      virtual shared_ptr<TensorDescriptor> tensor() const;
+      shared_ptr<TensorViewType> value_type() const override;
     };
 
     class TupleDescriptor : public ValueDescriptor
     {
-      TupleType value_type() const override;
+      shared_ptr<TupleType> value_type() const override;
       vector<shared_ptr<ValueDescriptor> > m_element_descriptors;
     };
 

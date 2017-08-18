@@ -63,20 +63,19 @@ We use descriptors to represent values that would appear in a function's executi
 
 Most (all?) ValueDescriptors are are ops, so the BaseOp class is derived from ValueDescriptor.
 
-An op is constructed from an execution scope, a sequence of ValueDecls, and any additional parameters specific to the kind of op. The execution scope is the function being defined (see below). Each ValueDecl is associated with its respective InputDecl. The types of the inputs must be consistent for the op (for example, the inputs of a BinaryElementwiseOp must have the same type) and are used to compute the ValueType for the output. All ValueDecls must be in scope, as determined by the scope.
+An op is constructed from a sequence of ValueDecls, and any additional parameters specific to the kind of op. Each ValueDecl is associated with its respective InputDecl. The types of the inputs must be consistent for the op (for example, the inputs of a BinaryElementwiseOp must have the same type) and are used to compute the ValueType for the output.
 
-Function(scope, sequence<ValueType> ValueType) creates a function, which is defined by a sub-graph. The global execution scope should be used for the outermost function. The function is a scope and should be used as the scope for the Ops that define it. A ValueDecl is in scope if it is in the function's scope, or if it was created with the function as scope.
+Function(sequence<ValueType> ValueType) creates a function, which is defined by a sub-graph.
 
 There are some special ops:
 
-GetOp(scope, {tuple}, index) accesses the specified value in the tuple.
+GetOp({tuple}, index) accesses the specified value in the tuple.
 
-ParameterOp(scope, index) is a ValueDescriptor for the corresponding parameter of the scope definition.
+ParameterOp(function, index) is a ValueDescriptor for the corresponding parameter of the function.
 
-ReturnOp(scope, {arg}) makes arg the return value from the scope.
+Return(function, {arg}) makes arg the return value from the function.
 
-    auto cluster_0 = Function::make(global_scope,
-                                    TensorViewType::make(element_type_float, {32, 3}),
+    auto cluster_0 = Function::make(TensorViewType::make(element_type_float, {32, 3}),
                                     {TensorViewType::make(element_type_float, {7, 3}),
                                      TensorViewType::make(element_type_float, {3}),
                                      TensorViewType::make(element_type_float, {32, 7}),
@@ -85,5 +84,5 @@ ReturnOp(scope, {arg}) makes arg the return value from the scope.
     auto broadcast_1 = Broadcast::make(cluster_0, {arg3}, {1});
     auto arg2 = Parameter::make(cluster_0, 2);
     auto arg0 = Parameter::make(cluster_0, 0);
-    auto dot = Dot::make(cluster_0, {arg2, arg0});
+    auto dot = Dot::make({arg2, arg0});
     auto ret = Return::make(cluster_0, dot);

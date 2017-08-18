@@ -75,13 +75,14 @@ ParameterOp(scope, index) is a ValueDescriptor for the corresponding parameter o
 
 ReturnOp(scope, {arg}) makes arg the return value from the scope.
 
-    auto cluster_0 = Function::make(global_scope, {{element_type_float, {7, 3}},
-                                                   {element_type_float, {3},
-                                                   {element_type_float, {32, 7}},
-                                                   {element_type_float, {32, 7}},
-                                                   {element_type_float, {32, 3}});
+    auto cluster_0 = Function::make(global_scope, 
+                                    {element_type_float, {32, 3}},
+                                    {{element_type_float, {7, 3}},
+                                     {element_type_float, {3},
+                                     {element_type_float, {32, 7}},
+                                     {element_type_float, {32, 7}}});
     auto arg3 = Parameter::make(cluster_0, 3);
-    auto broadcast_1 = Braodcast::make(cluster_0, {arg3}, {1});
+    auto broadcast_1 = Broadcast::make(cluster_0, {arg3}, {1});
     auto arg2 = Parameter::make(cluster_0, 2);
     auto arg0 = Parameter::make(cluster_0, 0);
     auto dot = Dot::make(cluster_0, {arg2, arg0});

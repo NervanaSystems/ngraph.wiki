@@ -82,8 +82,8 @@ Return(function, {arg}) makes arg the return value from the function.
                                      TensorViewType::make(element_type_float, {3}),
                                      TensorViewType::make(element_type_float, {32, 7}),
                                      TensorViewType::make(element_type_float, {32, 7})});
-    auto arg3 = cluster_0.parameter(3);
-    auto broadcast_1 = Broadcast::make(cluster_0, arg3, {1});
+    auto arg3 = cluster_0->parameter(3);
+    auto broadcast_1 = Broadcast::make(arg3, {1});
     auto arg2 = cluster_0.parameter(2);
     auto arg0 = cluster_0.parameter(0);
     auto dot = Dot::make(arg2, arg0);

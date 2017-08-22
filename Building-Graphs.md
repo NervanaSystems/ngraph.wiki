@@ -70,3 +70,24 @@ Calls to built-in ops are created with helper functions generally in the `op` na
     auto dot = op::dot(arg2, arg0);
     // Function returns tuple of dot and broadcast_1.
     cluster_0->result()->value(dot);
+
+# Defining built-in ops
+
+This section is very preliminary.
+
+Built-in ops are used for several purposes:
+* Constructing call nodes in the graph.
+  * Checking type-consistency of arguments
+  * Specifying the result type for a call
+* Indicating preliminary tensor needs
+  * Index operations are aliased views
+  * Tuples are unboxed into tensor views
+  * Remaining ops given vectors of inputs and outputs 
+* Constructing patterns that will match sub-graphs
+* Pre-transformer code generation
+* Debug streaming of call descriptions
+
+The general `Node` class provides for dependents and node type. The class `Call` subclasses `Node`. Built-in op implementations can subclass `Call` to provide storage for compile-time parameters, such as broadcast indices.
+
+The plan is that the abstract class `Op` will have methods to be implemented by built-in ops. Each built-in op corresponds to a callable singleton (in the `ngraph::op` namespace) that constructs the appropriate `Call`. As a singleton, the op can conveniently be used as a constant in patterns. Call objects will be able to find their related op.
+

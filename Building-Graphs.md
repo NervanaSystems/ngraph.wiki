@@ -33,7 +33,7 @@ There are some special ops:
 
 `Get(tuple, index)` accesses the specified value in the tuple. `index` must be in range for the tuple size, and the `tuple` must have tuple type; it cannot be a tensor.
 
-    auto cluster_0 = Function::shared_ptr();
+    auto cluster_0 = make_shared<Function>(4);
     cluster_0->result->type(element_type_float, Shape {32, 3});
     cluster_0->parameter(0)->type(element_type_float, Shape {7, 3});
     cluster_0->parameter(1)->type(element_type_float, Shape {3});
@@ -47,8 +47,7 @@ There are some special ops:
     // call dot op
     auto dot = op::dot(arg2, arg0);
     // Function returns tuple of dot and broadcast_1.
-    cluster_0.result->value(op::tuple(dot, broadcast_1));
+    cluster_0.result->value(dot);
 
 Since literals, ops, and parameters may all produce values in the graph, they all support the a graph traversal interface, `Node`:
-`node.dependents` is a `const_iterator` for all nodes that a node depends on.
-`node.op` returns an object that describes how the node executes. To be defined.
+* `node.dependents` is a `vector<std::shared_ptr<Node>>` for all nodes that a node depends on.

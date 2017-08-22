@@ -1,90 +1,54 @@
 This is a description of building a description of an ngraph function using a C++ library. It is very easy to confuse C++ terms with their counterparts in the ngraph function and the C++ representations of those counterparts.
 
-The ngraph functions we are describing produce a value from zero or more input values, so we begin with the descriptions of these values, which we will call ngraph values. 
+Graph building defines functions and values:
+* _Primitive values_ are integers, floats, etc.
+* A _value_ is either a tensor view of primitive values or a tuple of values. Primitive values are _not_ values. In a graph, values come from:
+  * Literals,
+  * _Calls_ to _ops_. When called with appropriate arguments, an _op_ produces a return value. All arguments not fixed at compile time must be values. We will use the term _parameter_ to refer to what stands in for an argument in an op definition, and _result_ for what stands in for the return value.
+    * ngraph includes a number of pre-defined ops.
+    * _functions_ are user-defined ops.
+  * Parameters of user-defined _functions_.
 
-Abstractly, an ngraph value can be:
-* a tensor view,
-* a tuple of 0 or more ngraph values.
+The graph uses static typing:
+* Primitive types: These are types such as fp32 and uint16, where the value is defined directly.
+* Value types are defined recursively as tensor view types and tuple types, where
+  * Tensor view types: These types describe indexed collections of primitive types. They are specified by a shape and an primitive type for the elements.
+  * Tuple types: These are cartesian product types for tuples of tuples and tensors, described by a sequence of tuple types and tensor view types.
 
-It is very tempting to define a C++ class for an ngraph value, but it would not be a class that we actually used for anything because our goal is to turn the ngraph function into code that uses native C++ values like arrays. But, for illustration only, it would look like:
+Every call must be able to determine the types of its arguments and the type of its result.
 
-    class Value
-    {
-    };
+A user-defined function is _external_ if it can be called externally. An external function must specify a type for each of its parameters. It may also specify a type for its result.
 
-    class TensorView : public Value
-    {
-    };
+Most built-in ops are like templated functions in C++ in that they can be used with a variety of argument types. If the types of each argument are known in a call, the op must be able to verify that the arguments are compatible, and it must be able to determine the type of the returned value. For example, the `add` op has two run-time parameters that must have the same value type, and will produce a result with the same value type as its parameters. The `tuple` op has zero or more run-time parameters of arbitrary value types and a result whose type is the tuple type of the types of the parameters.
 
-    class Tuple : public Value
-    {
-       vector<shared_ptr<Value> > m_elts;
-    };
+Since external functions must have types for their parameters, we can determine the types of all calls that participate in computing the result of the external function.
 
-Although we do not need ngraph values in C++, we do need classes that describe the ngraph values. These descriptions include an ngraph type, which is like an API for the value, plus additional information about how that API is implemented. Some of this information may not be filled in until after graph building.
+During graph building, most of the storage associated with values is implicit. During compilation, explicit storage will be assigned in the form _value descriptors_; this storage will be referred to as the inputs and outputs of that calls.
 
-The types are something like this:
-
-    class ValueType
-    {
-    };
-
-    class TensorViewType : public ValueType
-    {
-      ElementType m_element_type;
-      list<size_t> m_shape;
-    };
-
-    class TupleType : public ValueType
-    {
-        vector<shared_ptr<ValueType> > m_element_types;
-    };
-
-The actual classes include ways to branch based on whether a ValueType is a TupleType or a TensorViewType.
-
-We use descriptors to represent values that would appear in a function's execution.
-
-    class ValueDescriptor
-    {
-      virtual shared_ptr<ValueType> value_type() const = 0;
-    };
-
-    class TensorViewDescriptor : public ValueDescriptor
-    {
-      virtual shared_ptr<TensorDescriptor> tensor() const;
-      shared_ptr<TensorViewType> value_type() const override;
-    };
-
-    class TupleDescriptor : public ValueDescriptor
-    {
-      shared_ptr<TupleType> value_type() const override;
-      vector<shared_ptr<ValueDescriptor> > m_element_descriptors;
-    };
-
-Most (all?) ValueDescriptors are are ops, so the BaseOp class is derived from ValueDescriptor.
-
-An op is constructed from a sequence of ValueDecls, and any additional parameters specific to the kind of op. Each ValueDecl is associated with its respective InputDecl. The types of the inputs must be consistent for the op (for example, the inputs of a BinaryElementwiseOp must have the same type) and are used to compute the ValueType for the output.
-
-Function(sequence<ValueType> ValueType) creates a function, which is defined by a sub-graph.
+`Function()` creates a user-defined function. We can set the result type and the parameter types. We must set the result to a value; a parameter, call, or literal.
+* The `parameter(index)` method gets the specified parameter of the function.
+* The `result(value)` method sets the return value of the function.
 
 There are some special ops:
 
-GetOp({tuple}, index) accesses the specified value in the tuple.
+`Get(tuple, index)` accesses the specified value in the tuple. `index` must be in range for the tuple size, and the `tuple` must have tuple type; it cannot be a tensor.
 
-ParameterOp(function, index) is a ValueDescriptor for the corresponding parameter of the function.
-
-Return(function, {arg}) makes arg the return value from the function.
-
-    // Bob suggests 
-    // Function::make().return_type(...).arguments(...);
-    auto cluster_0 = Function::make(TensorViewType::make(element_type_float, {32, 3}),
-                                    {TensorViewType::make(element_type_float, {7, 3}),
-                                     TensorViewType::make(element_type_float, {3}),
-                                     TensorViewType::make(element_type_float, {32, 7}),
-                                     TensorViewType::make(element_type_float, {32, 7})});
+    auto cluster_0 = Function::shared_ptr();
+    cluster_0->result->type(element_type_float, Shape {32, 3});
+    cluster_0->parameter(0)->type(element_type_float, Shape {7, 3});
+    cluster_0->parameter(1)->type(element_type_float, Shape {3});
+    cluster_0->parameter(2)->type(element_type_float, Shape {32, 7});
+    cluster_0->parameter(3)->type(element_type_float, Shape {32, 7});
     auto arg3 = cluster_0->parameter(3);
-    auto broadcast_1 = Broadcast::make(arg3, {1});
+    // call broadcast op on arg3, broadcasting on axis 1.
+    auto broadcast_1 = op::broadcast(arg3, 1);
     auto arg2 = cluster_0->parameter(2);
     auto arg0 = cluster_0->parameter(0);
-    auto dot = Dot::make(arg2, arg0);
-    cluster_0.return_value(dot);
+    // call dot op
+    auto dot = op::dot(arg2, arg0);
+    // Function returns tuple of dot and broadcast_1.
+    cluster_0.result->value(op::tuple(dot, broadcast_1));
+
+Since literals, ops, and parameters may all produce values in the graph, they all support the a graph traversal interface, `Node`:
+`node.dependents` is a `const_iterator` for all nodes that a node depends on.
+`node.op` returns an object that describes how the node executes. To be defined.

@@ -1,100 +1,100 @@
-This is the list of ops in Python ngraph and additional ops in ngraph++, with class names canonicalized, i.e. converted to CamelCase and suffixed with Op when needed. Checked ops have the same name in ngraph++. 
+This is the list of ops in Python ngraph and additional ops in ngraph++, with class names canonicalized, i.e. converted to CamelCase and suffixed with Op when needed.
 If we decide the python op has a bad name, add the improved name here. If we decide python op is transformer-specific, a duplication, etc. it should be moved to a separate list.
-- [*] AbsoluteOp renamed AbsOp
-- [*] AddOp
-- [ ] AllReduceOp
-- [ ] AssignOp
-- [ ] AxesCastOp
-- [ ] BPropConvOp
-- [ ] BPropLUTOp
-- [ ] BpropPoolOp
-- [*] BroadcastOp
-- [ ] BroadcastRecvOp
-- [ ] BroadcastSendOp
-- [*] CeilingOp
-- [*] ConcatOp
-- [ ] ContiguousOp
-- [ ] ConvertOp
-- [ ] ConvolutionOp
-- [ ] CosOp
-- [ ] CPUQueueAllReduceOp
-- [ ] CPUQueueBroadcastRecvOp
-- [ ] CPUQueueBroadcastSendOp
-- [ ] CPUQueueGatherRecvOp
-- [ ] CPUQueueGatherSendOp
-- [ ] CPUQueueScatterRecvOp
-- [ ] CPUQueueScatterSendOp
-- [ ] CPUQueueRecvOp
-- [ ] CPUQueueSendOp
-- [ ] CrossEntropyBinaryInnerOp
-- [ ] CrossEntropyMultiOp
-- [ ] CTCOp
-- [ ] DeconvDerivOp
-- [ ] DeconvolutionOp
-- [*] DivideOp
-- [*] DotOp
-- [*] EqualOp
-- [ ] ExpandDimsOp duplicates BroadcastOp
-- [ ] ExpOp
-- [ ] FillOp
-- [ ] Flatten
-- [*] FloorDivideOp renamed FloorOp
-- [ ] GatherRecvOp
-- [ ] GatherSendOp
-- [ ] GPUCudaAllReduceOp
-- [ ] GPUCudaGatherRecvOp
-- [ ] GPUCudaGatherSendOp
-- [ ] GPUCudaScatterRecvOp
-- [ ] GPUCudaScatterSendOp
-- [ ] GPUQueueRecvOp
-- [ ] GPUQueueSendOp
-- [*] GreaterOp
-- [ ] GreaterEqualOp
-- [*] LessOp
-- [ ] LessEqualOp
-- [*] LogOp
-- [ ] LookupTableOp
-- [ ] MapRolesOp
-- [*] MaximumOp
-- [*] MinimumOp
-- [ ] ModOp
-- [*] MultiplyOp
-- [*] NegativeOp
-- [ ] NotEqualOp
-- [ ] OneHotOp
-- [ ] OneHotTwoDimOp
-- [ ] ParallelOp
-- [ ] PatternLabelOp
-- [ ] PatternSkipOp
-- [ ] PoolOp
-- [*] PowerOp
-- [ ] ReadOp
-- [ ] ReciprocalOp
-- [ ] RecvOp
-- [ ] ReorderAxesOp
-- [*] RemainderOp
-- [*] ReshapeOp
-- [ ] RngOp
-- [ ] RoleCastOp
-- [ ] ScatterRecvOp
-- [ ] ScatterSendOp
-- [ ] SequentialOp
-- [ ] SendOp
-- [ ] SigmoidOp
-- [ ] SoftmaxOp
-- [*] SubtractOp
-- [ ] SignOp
-- [ ] SinOp
-- [ ] SqrtOp
-- [ ] SquareOp
-- [ ] StackOp
-- [ ] TanhOp
-- [ ] TensorSizeOp
-- [ ] TensorSliceOp
-- [ ] TransposeOp
-- [*] TupleOp
-- [ ] Unflatten
-- [ ] UnsliceOp
-- [ ] UpdateConvOp
-- [ ] UpdateLUTOp
-- [ ] WriteOp
+- AbsoluteOp renamed AbsOp
+- AddOp
+- AllReduceOp
+- AssignOp
+- AxesCastOp
+- BPropConvOp
+- BPropLUTOp
+- BpropPoolOp
+- BroadcastOp
+- BroadcastRecvOp
+- BroadcastSendOp
+- CeilingOp
+- ConcatOp
+- ContiguousOp
+- ConvertOp
+- ConvolutionOp
+- CosOp
+- CPUQueueAllReduceOp
+- CPUQueueBroadcastRecvOp
+- CPUQueueBroadcastSendOp
+- CPUQueueGatherRecvOp
+- CPUQueueGatherSendOp
+- CPUQueueScatterRecvOp
+- CPUQueueScatterSendOp
+- CPUQueueRecvOp
+- CPUQueueSendOp
+- CrossEntropyBinaryInnerOp
+- CrossEntropyMultiOp
+- CTCOp
+- DeconvDerivOp
+- DeconvolutionOp
+- DivideOp
+- DotOp
+- EqualOp
+- ExpandDimsOp duplicates BroadcastOp
+- ExpOp
+- FillOp
+- Flatten
+- FloorDivideOp renamed FloorOp
+- GatherRecvOp
+- GatherSendOp
+- GPUCudaAllReduceOp
+- GPUCudaGatherRecvOp
+- GPUCudaGatherSendOp
+- GPUCudaScatterRecvOp
+- GPUCudaScatterSendOp
+- GPUQueueRecvOp
+- GPUQueueSendOp
+- GreaterOp
+- GreaterEqualOp
+- LessOp
+- LessEqualOp
+- LogOp
+- LookupTableOp
+- MapRolesOp
+- MaximumOp
+- MinimumOp
+- ModOp
+- MultiplyOp
+- NegativeOp
+- NotEqualOp
+- OneHotOp
+- OneHotTwoDimOp
+- ParallelOp
+- PatternLabelOp
+- PatternSkipOp
+- PoolOp
+- PowerOp
+- ReadOp
+- ReciprocalOp
+- RecvOp
+- ReorderAxesOp
+- RemainderOp
+- ReshapeOp
+- RngOp
+- RoleCastOp
+- ScatterRecvOp
+- ScatterSendOp
+- SequentialOp
+- SendOp
+- SigmoidOp
+- SoftmaxOp
+- SubtractOp
+- SignOp
+- SinOp
+- SqrtOp
+- SquareOp
+- StackOp
+- TanhOp
+- TensorSizeOp
+- TensorSliceOp
+- TransposeOp
+- TupleOp
+- Unflatten
+- UnsliceOp
+- UpdateConvOp
+- UpdateLUTOp
+- WriteOp

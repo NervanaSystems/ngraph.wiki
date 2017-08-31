@@ -1,28 +1,79 @@
-This is the list of ops in Python ngraph, with class names canonicalized, i.e. converted to CamelCase and suffixed with Op when needed. Checked ops have the same name in ngraph++. 
+This is the list of ops in Python ngraph and additional ops in ngraph++, with class names canonicalized, i.e. converted to CamelCase and suffixed with Op when needed. Checked ops have the same name in ngraph++. 
 If we decide the python op has a bad name, add the improved name here. If we decide python op is transformer-specific, a duplication, etc. it should be moved to a separate list.
-- [ ] AddOp
-- [ ] AbsoluteOp
+- [*] AbsoluteOp renamed AbsOp
+- [*] AddOp
 - [ ] AllReduceOp
 - [ ] AssignOp
 - [ ] AxesCastOp
 - [ ] BPropConvOp
 - [ ] BPropLUTOp
 - [ ] BpropPoolOp
-- [ ] BroadcastOp
+- [*] BroadcastOp
 - [ ] BroadcastRecvOp
 - [ ] BroadcastSendOp
-- [ ] ConcatOp
+- [*] CeilingOp
+- [*] ConcatOp
 - [ ] ContiguousOp
+- [ ] ConvertOp
+- [ ] ConvolutionOp
+- [ ] CosOp
+- [ ] CPUQueueAllReduceOp
+- [ ] CPUQueueBroadcastRecvOp
+- [ ] CPUQueueBroadcastSendOp
+- [ ] CPUQueueGatherRecvOp
+- [ ] CPUQueueGatherSendOp
+- [ ] CPUQueueScatterRecvOp
+- [ ] CPUQueueScatterSendOp
+- [ ] CPUQueueRecvOp
+- [ ] CPUQueueSendOp
+- [ ] CrossEntropyBinaryInnerOp
+- [ ] CrossEntropyMultiOp
+- [ ] CTCOp
+- [ ] DeconvDerivOp
+- [ ] DeconvolutionOp
+- [*] DivideOp
+- [*] DotOp
+- [*] EqualOp
+- [ ] ExpandDimsOp duplicates BroadcastOp
+- [ ] ExpOp
+- [ ] FillOp
+- [ ] Flatten
+- [*] FloorDivideOp renamed FloorOp
+- [ ] GatherRecvOp
+- [ ] GatherSendOp
+- [ ] GPUCudaAllReduceOp
+- [ ] GPUCudaGatherRecvOp
+- [ ] GPUCudaGatherSendOp
+- [ ] GPUCudaScatterRecvOp
+- [ ] GPUCudaScatterSendOp
+- [ ] GPUQueueRecvOp
+- [ ] GPUQueueSendOp
+- [*] GreaterOp
+- [ ] GreaterEqualOp
+- [*] LessOp
+- [ ] LessEqualOp
+- [*] LogOp
+- [ ] LookupTableOp
+- [ ] MapRolesOp
+- [*] MaximumOp
+- [*] MinimumOp
+- [ ] ModOp
+- [*] MultiplyOp
+- [*] NegativeOp
+- [ ] NotEqualOp
+- [ ] OneHotOp
 - [ ] OneHotTwoDimOp
 - [ ] ParallelOp
 - [ ] PatternLabelOp
 - [ ] PatternSkipOp
 - [ ] PoolOp
-- [ ] PowerOp
+- [*] PowerOp
 - [ ] ReadOp
 - [ ] ReciprocalOp
 - [ ] RecvOp
 - [ ] ReorderAxesOp
+- [*] RemainderOp
+- [*] ReshapeOp
 - [ ] RngOp
 - [ ] RoleCastOp
 - [ ] ScatterRecvOp
@@ -31,7 +82,7 @@ If we decide the python op has a bad name, add the improved name here. If we dec
 - [ ] SendOp
 - [ ] SigmoidOp
 - [ ] SoftmaxOp
-- [ ] SubtractOp
+- [*] SubtractOp
 - [ ] SignOp
 - [ ] SinOp
 - [ ] SqrtOp
@@ -41,6 +92,7 @@ If we decide the python op has a bad name, add the improved name here. If we dec
 - [ ] TensorSizeOp
 - [ ] TensorSliceOp
 - [ ] TransposeOp
+- [*] TupleOp
 - [ ] Unflatten
 - [ ] UnsliceOp
 - [ ] UpdateConvOp

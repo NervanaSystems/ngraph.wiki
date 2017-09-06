@@ -1,100 +1,102 @@
 This is the list of ops in Python ngraph and additional ops in ngraph++, with class names canonicalized, i.e. converted to CamelCase and suffixed with Op when needed.
 If we decide the python op has a bad name, add the improved name here. If we decide python op is transformer-specific, a duplication, etc. it should be moved to a separate list.
-- AbsoluteOp renamed AbsOp
-- AddOp
-- AllReduceOp
-- AssignOp
-- AxesCastOp
-- BPropConvOp
-- BPropLUTOp
-- BpropPoolOp
-- BroadcastOp
-- BroadcastRecvOp
-- BroadcastSendOp
-- CeilingOp
-- ConcatOp
-- ContiguousOp
-- ConvertOp
-- ConvolutionOp
-- CosOp
-- CPUQueueAllReduceOp
-- CPUQueueBroadcastRecvOp
-- CPUQueueBroadcastSendOp
-- CPUQueueGatherRecvOp
-- CPUQueueGatherSendOp
-- CPUQueueScatterRecvOp
-- CPUQueueScatterSendOp
-- CPUQueueRecvOp
-- CPUQueueSendOp
-- CrossEntropyBinaryInnerOp
-- CrossEntropyMultiOp
-- CTCOp
-- DeconvDerivOp
-- DeconvolutionOp
-- DivideOp
-- DotOp
-- EqualOp
-- ExpandDimsOp duplicates BroadcastOp
-- ExpOp
-- FillOp
-- Flatten
-- FloorDivideOp renamed FloorOp
-- GatherRecvOp
-- GatherSendOp
-- GPUCudaAllReduceOp
-- GPUCudaGatherRecvOp
-- GPUCudaGatherSendOp
-- GPUCudaScatterRecvOp
-- GPUCudaScatterSendOp
-- GPUQueueRecvOp
-- GPUQueueSendOp
-- GreaterOp
-- GreaterEqualOp
-- LessOp
-- LessEqualOp
-- LogOp
-- LookupTableOp
-- MapRolesOp
-- MaximumOp
-- MinimumOp
-- ModOp
-- MultiplyOp
-- NegativeOp
-- NotEqualOp
-- OneHotOp
-- OneHotTwoDimOp
-- ParallelOp
-- PatternLabelOp
-- PatternSkipOp
-- PoolOp
-- PowerOp
-- ReadOp
-- ReciprocalOp
-- RecvOp
-- ReorderAxesOp
-- RemainderOp
-- ReshapeOp
-- RngOp
-- RoleCastOp
-- ScatterRecvOp
-- ScatterSendOp
-- SequentialOp
-- SendOp
-- SigmoidOp
-- SoftmaxOp
-- SubtractOp
-- SignOp
-- SinOp
-- SqrtOp
-- SquareOp
-- StackOp
-- TanhOp
-- TensorSizeOp
-- TensorSliceOp
-- TransposeOp
-- TupleOp
+- Absolute renamed Abs
+- Add
+- Broadcast
+- Ceiling
+- Concat
+- Convert
+- Convolution
+- Cos
+- CrossEntropyBinaryInner (hopefully in terms of other ops)
+- CrossEntropyMulti (hopefully in terms of other ops)
+- CTC (as a user-defined binary plugin)
+- Divide
+- Dot
+- Equal
+- Exp
+- Flatten (semantics will be simplified)
+- FloorDivide renamed Floor
+- Greater
+- GreaterEqual
+- Less
+- LessEqual
+- Log
+- LookupTable
+- Maximum
+- Minimum
+- Mod
+- Multiply
+- Negative
+- NotEqual
+- Pool
+- Power
+- Reciprocal
+- ReorderAxes (by position)
+- Remainder
+- Reshape (in terms of flatten, unflatten)
+- Rng
+- Sigmoid
+- Softmax
+- Subtract
+- Sign
+- Sin
+- Sqrt
+- Square (hopefully in terms of multiply)
+- Stack
+- Tanh
+- TensorSize
+- TensorSlice
+- Transpose (not really needed; in terms of reorder)
+- Tuple
 - Unflatten
-- UnsliceOp
-- UpdateConvOp
-- UpdateLUTOp
-- WriteOp
+
+Other potential ops, not used in graph building:
+- AllReduce
+- Assign
+- AxesCast (neon)
+- BPropConv
+- BPropLUT
+- BpropPool
+- BroadcastRecv
+- BroadcastSend
+- Contiguous
+- CPUQueueAllReduce
+- CPUQueueBroadcastRecv
+- CPUQueueBroadcastSend
+- CPUQueueGatherRecv
+- CPUQueueGatherSend
+- CPUQueueScatterRecv
+- CPUQueueScatterSend
+- CPUQueueRecv
+- CPUQueueSend
+- DeconvDeriv
+- Deconvolution
+- ExpandDims duplicates Broadcast
+- Fill
+- GatherRecv
+- GatherSend
+- GPUCudaAllReduce
+- GPUCudaGatherRecv
+- GPUCudaGatherSend
+- GPUCudaScatterRecv
+- GPUCudaScatterSend
+- GPUQueueRecv
+- GPUQueueSend
+- MapRoles
+- OneHot (done with layout)
+- OneHotTwoDim (done with layout)
+- Parallel
+- PatternLabel (XLA)
+- PatternSkip (XLA)
+- Read
+- Recv
+- RoleCast
+- ScatterRecv
+- ScatterSend
+- Sequential
+- Send
+- Unslice
+- UpdateConv
+- UpdateLUT
+- Write

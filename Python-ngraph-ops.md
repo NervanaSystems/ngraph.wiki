@@ -4,7 +4,7 @@ If we decide the python op has a bad name, add the improved name here. If we dec
 - Add
 - Broadcast
 - Ceiling
-- Concat
+- Concat (might not be needed; a specific kind of pad)
 - Convert
 - Convolution
 - Cos
@@ -36,17 +36,17 @@ If we decide the python op has a bad name, add the improved name here. If we dec
 - Remainder
 - Reshape (in terms of flatten, unflatten)
 - Rng
-- Sigmoid
-- Softmax
+- Sigmoid (hopefully in terms of other ops)
+- Softmax (hopefully in terms of other ops)
 - Subtract
 - Sign
 - Sin
 - Sqrt
 - Square (hopefully in terms of multiply)
-- Stack
+- Stack (might not be needed; a specific kind of pad)
 - Tanh
 - TensorSize
-- TensorSlice
+- TensorSlice (probably Slice, since no confusion with python primitive)
 - Transpose (not really needed; in terms of reorder)
 - Tuple
 - Unflatten

@@ -35,3 +35,16 @@
     * Tuples expanded to tensors
     * Outputs are op tensor results
     * Inputs are all arg tensors, associated with an output
+    * Layout information provided for external tensors (function inputs/outputs)
+  * Transformation
+    * Graph: Replace subsets of ops with new subsets of ops
+      * Layout: ensure ops have data in supported format
+    * Choose an initial execution order
+    * Replace subsequences of ops with new subsequences
+      * Sequence fusion
+      * Memory sharing
+    * Code generation
+* Function Execution
+  * Caller provides tensors for the inputs and outputs
+  * Runtime provides memory for temporaries as a block (functions can be called from multiple threads)
+  * Generated code executes

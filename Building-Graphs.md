@@ -3,9 +3,14 @@ This is a description of building a description of an ngraph function using a C+
 # Graph Basics
 
 ## Descriptions of ngraph values
-* _Element values_ are integers, floats, etc. 
+* _Element values_ are integers, floats, etc.
   * Each type of element value is described by an `ElementType`.
-* A _value_ in a graph is either a tensor view of element values or a tuple of values. Element values are _not_ values. Value types are defined recursively as tensor view types and tuple types, where
+  * A C++ type is required for referencing literals during compilation.
+  * The value may be represented differently in a compiled compilation. For example, a 32-bit float can hold a 16-bit float.
+* A _value_ in a graph is either a tensor view or a tuple.
+  * A tensor view is an indexed collection of element values, all of the same element type. An element value is not a graph value, but a 0-rank tensor holds one element value and serves the same purpose.
+  * A tuple is 0 or more values, which can consist of tuples and tensor views.
+* Analogous to the value are value types, also defined recursively.
   * Tensor view types: These types describe indexed collections of primitive types. They are specified by a shape and an primitive type for the elements.
   * Tuple types: These are cartesian product types for tuples of tuples and tensors, described by a sequence of tuple types and tensor view types.
 

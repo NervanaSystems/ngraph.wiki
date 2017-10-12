@@ -105,3 +105,41 @@ Run c++ tests
 cd $NRV_SYSTEM_GIT_ROOT/_out/debug-x86_64-Linux/bin
 ./argon_test
 ```
+
+### Compiler flags
+```
+g++ -std=c++11
+    -I/home/yixing/dev/system/tests/argon/gtest/../../../argon/export
+    -I/home/yixing/dev/system/tests/argon/gtest/../../../argon/src
+    -I/home/yixing/dev/system/_out/debug-x86_64-Linux/include
+    -I/home/yixing/dev/system/external/googletest/install/x86_64-Linux/include
+    -D_GLIBCXX_USE_CXX11_ABI=0 -DDEBUG_BUILD -fno-exceptions
+    -Werror -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers  -Wno-packed-bitfield-compat
+    -fPIC -O0 -g -ggdb
+    -MD -MT /home/yixing/dev/system/_out/debug-x86_64-Linux/built/tests/argon/gtest/built/opcode_helper.o
+    -MP -MF /home/yixing/dev/system/_out/debug-x86_64-Linux/built/tests/argon/gtest/depend/opcode_helper.d
+     -c -o /home/yixing/dev/system/_out/debug-x86_64-Linux/built/tests/argon/gtest/built/opcode_helper.o
+     /home/yixing/dev/system/tests/argon/gtest/opcode_helper.cpp
+g++ -std=c++11 -I/home/yixing/dev/system/tests/argon/gtest/../../../argon/export
+    -I/home/yixing/dev/system/tests/argon/gtest/../../../argon/src
+    -I/home/yixing/dev/system/_out/debug-x86_64-Linux/include
+    -I/home/yixing/dev/system/external/googletest/install/x86_64-Linux/include
+    -D_GLIBCXX_USE_CXX11_ABI=0 -DDEBUG_BUILD -fno-exceptions
+    -Werror -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers
+     -Wno-packed-bitfield-compat -fPIC -O0 -g -ggdb
+     -MD -MT /home/yixing/dev/system/_out/debug-x86_64-Linux/built/tests/argon/gtest/built/simple_ew.o
+     -MP -MF /home/yixing/dev/system/_out/debug-x86_64-Linux/built/tests/argon/gtest/depend/simple_ew.d
+     -c -o /home/yixing/dev/system/_out/debug-x86_64-Linux/built/tests/argon/gtest/built/simple_ew.o
+     /home/yixing/dev/system/tests/argon/gtest/simple_ew.cpp
+g++ -std=c++11
+    -o /home/yixing/dev/system/_out/debug-x86_64-Linux/bin/argon_test
+    -fno-exceptions -Werror -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -Wno-packed-bitfield-compat
+    -fPIC -O0 -g -ggdb
+    -Wl,-rpath,/home/yixing/dev/system/external/googletest/install/x86_64-Linux/lib
+    /home/yixing/dev/system/_out/debug-x86_64-Linux/built/tests/argon/gtest/built/opcode_helper.o
+    /home/yixing/dev/system/_out/debug-x86_64-Linux/built/tests/argon/gtest/built/simple_ew.o
+    -Wl,-rpath,/home/yixing/dev/system/_out/debug-x86_64-Linux/lib
+    -L/home/yixing/dev/system/_out/debug-x86_64-Linux/lib
+    -largon_api `mpic++ --showme:link`
+    -L/home/yixing/dev/system/external/googletest/install/x86_64-Linux/lib -lgtest -lgtest_main
+```

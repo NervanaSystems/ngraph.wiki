@@ -86,7 +86,7 @@ libltdl.so.7      => /usr/lib/x86_64-linux-gnu/libltdl.so.7 (0x00007f4e1ff59000)
 ```
 
 ### After the setup guide, these might be helpful
-Set these env vars always
+Set these **env vars** always
 ```
 export NRV_DEVICE_LIBRARY_NAME=fsim2
 export NRV_DMAHOST_PORT=50000
@@ -95,6 +95,9 @@ Start simulator (required for python funcsim tests and c++ gtests)
 ```
 $NRV_SYSTEM_GIT_ROOT/_out/debug-x86_64-Linux/bin/func_sim_2
 ```
+
+#### open another terminal and set the above env vars to run the tests 
+  
 Run python tests
 ```
 cd $NRV_SYSTEM_GIT_ROOT/tests/uapi/1chip/l0

@@ -56,7 +56,7 @@ Running main() from gtest_main.cc
 ```
 
 ### Shared libs
-Output of ldd the gtest binary:
+Output of ldd the gtest binary `argon_test`:
 ```linux-vdso.so.1   => (0x00007fff8e3ca000)
 libargon_api.so   => /nfs/site/home/ylao/dev/system/_out/debug-x86_64-Linux/lib/libargon_api.so (0x00007f4e23682000)
 libgtest.so       => /ec/fm/disks/nrv_algo_home01/ylao/dev/system/external/googletest/install/x86_64-Linux/lib/libgtest.so (0x00007f4e233d5000)

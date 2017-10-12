@@ -43,6 +43,10 @@ After build, e.g.
 ```
 ./build.sh -j12
 ```
+Important: start the simulator first
+```
+$NRV_SYSTEM_GIT_ROOT/_out/debug-x86_64-Linux/bin/func_sim_2
+```
 The unit test binary is available at `~/dev/system/_out/debug-x86_64-Linux/bin`:
 ```
 ➜  ~/dev/system/_out/debug-x86_64-Linux/bin (master) ✗ export NRV_DEVICE_LIBRARY_NAME=fsim2

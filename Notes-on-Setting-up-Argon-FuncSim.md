@@ -1,7 +1,7 @@
 Taking some notes here, I will formalize it as it grows.
 
 ### Installing ubuntu deps
-
+A one-liner shortcuts.
 ```
 sudo apt install bison flex libxml2-dev libxmlsec1-dev  python-dev cython python3-pip openmpi-bin libopenmpi-dev
 ```
@@ -18,6 +18,7 @@ export NRV_MAKE=${NRV_SYSTEM_GIT_ROOT}/external/make/install/${NRV_MAKE_PLATFORM
 
 ### How python installs at `make`
 
+TODO.
 
 ### Python Argon Transformer relation
 Here's python ngraph argon transformer: https://github.com/NervanaSystems/argon-transformer
@@ -26,4 +27,6 @@ It does  `from argon_sim import *` or `from argon_api import *`. Here, `argon_si
 
 Q: how does python ngraph argon transformer deal with virtualenv? Using the same virtualenv builder?
 
-### 
+### Fundamental question
+
+Get a standalone C++ argon api unit test working. Does it need a server?

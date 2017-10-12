@@ -1,5 +1,19 @@
 Taking some notes here, I will formalize it as it grows.
 
+### The gist of running, after the setup guide
+Set these always
+```
+export NRV_DEVICE_LIBRARY_NAME=fsim2
+export NRV_DMAHOST_PORT=50000
+```
+Start simulator (required for python funcsim tests and c++ gtests)
+```
+$NRV_SYSTEM_GIT_ROOT/_out/debug-x86_64-Linux/bin/func_sim_2
+```
+Run python tests
+```
+```
+
 ### Installing ubuntu deps
 A one-liner shortcuts.
 ```

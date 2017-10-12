@@ -1,19 +1,5 @@
 Taking some notes here, I will formalize it as it grows.
 
-### The gist of running, after the setup guide
-Set these always
-```
-export NRV_DEVICE_LIBRARY_NAME=fsim2
-export NRV_DMAHOST_PORT=50000
-```
-Start simulator (required for python funcsim tests and c++ gtests)
-```
-$NRV_SYSTEM_GIT_ROOT/_out/debug-x86_64-Linux/bin/func_sim_2
-```
-Run python tests
-```
-```
-
 ### Installing ubuntu deps
 A one-liner shortcuts.
 ```
@@ -97,4 +83,25 @@ libutil.so.1      => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007f4e2036e000)
 libnuma.so.1      => /usr/lib/x86_64-linux-gnu/libnuma.so.1 (0x00007f4e20163000)
 libltdl.so.7      => /usr/lib/x86_64-linux-gnu/libltdl.so.7 (0x00007f4e1ff59000)
 /lib64/ld-linux-x86-64.so.2 (0x00007f4e23bfb000)
+```
+
+### After the setup guide, these might be helpful
+Set these env vars always
+```
+export NRV_DEVICE_LIBRARY_NAME=fsim2
+export NRV_DMAHOST_PORT=50000
+```
+Start simulator (required for python funcsim tests and c++ gtests)
+```
+$NRV_SYSTEM_GIT_ROOT/_out/debug-x86_64-Linux/bin/func_sim_2
+```
+Run python tests
+```
+cd $NRV_SYSTEM_GIT_ROOT/tests/uapi/1chip/l0
+python -m pytest test_dma_basic.py
+```
+Run c++ tests
+```
+cd $NRV_SYSTEM_GIT_ROOT/_out/debug-x86_64-Linux/bin
+./argon_test
 ```

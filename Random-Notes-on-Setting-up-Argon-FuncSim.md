@@ -31,6 +31,7 @@ After build, e.g.
 ```
 The unit test binary is available at `~/dev/system/_out/debug-x86_64-Linux/bin`:
 ```
+➜  ~/dev/system/_out/debug-x86_64-Linux/bin (master) ✗ export NRV_DEVICE_LIBRARY_NAME=fsim2
 ➜  ~/dev/system/_out/debug-x86_64-Linux/bin (master) ✗ ./argon_test
 Running main() from gtest_main.cc
 [==========] Running 2 tests from 2 test cases.

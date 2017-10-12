@@ -50,3 +50,33 @@ Running main() from gtest_main.cc
 [==========] 2 tests from 2 test cases ran. (709 ms total)
 [  PASSED  ] 2 tests.
 ```
+
+### Shared libs
+Output of ldd the gtest binary:
+```linux-vdso.so.1   => (0x00007fff8e3ca000)
+libargon_api.so   => /nfs/site/home/ylao/dev/system/_out/debug-x86_64-Linux/lib/libargon_api.so (0x00007f4e23682000)
+libgtest.so       => /ec/fm/disks/nrv_algo_home01/ylao/dev/system/external/googletest/install/x86_64-Linux/lib/libgtest.so (0x00007f4e233d5000)
+libgtest_main.so  => /ec/fm/disks/nrv_algo_home01/ylao/dev/system/external/googletest/install/x86_64-Linux/lib/libgtest_main.so (0x00007f4e231d4000)
+libstdc++.so.6    => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f4e22e52000)
+libc.so.6         => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f4e22a88000)
+liboptimizer.so   => /nfs/site/home/ylao/dev/system/_out/debug-x86_64-Linux/lib/liboptimizer.so (0x00007f4e2281f000)
+libir_builder.so  => /nfs/site/home/ylao/dev/system/_out/debug-x86_64-Linux/lib/libir_builder.so (0x00007f4e225cc000)
+libumd.so         => /nfs/site/home/ylao/dev/system/_out/debug-x86_64-Linux/lib/libumd.so (0x00007f4e2234b000)
+libflex.so        => /nfs/site/home/ylao/dev/system/_out/debug-x86_64-Linux/lib/libflex.so (0x00007f4e22147000)
+libmpi_cxx.so.1   => /usr/lib/libmpi_cxx.so.1 (0x00007f4e21f2c000)
+libmpi.so.12      => /usr/lib/libmpi.so.12 (0x00007f4e21c56000)
+libm.so.6         => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f4e2194d000)
+libgcc_s.so.1     => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f4e21737000)
+libpthread.so.0   => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f4e2151a000)
+libdisasm.so      => /ec/fm/disks/nrv_algo_home01/ylao/dev/system/_out/debug-x86_64-Linux/lib/libdisasm.so (0x00007f4e212dd000)
+libdl.so.2        => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f4e210d9000)
+libibverbs.so.1   => /usr/lib/libibverbs.so.1 (0x00007f4e20eca000)
+libopen-rte.so.12 => /usr/lib/libopen-rte.so.12 (0x00007f4e20c50000)
+libopen-pal.so.13 => /usr/lib/libopen-pal.so.13 (0x00007f4e209b3000)
+libhwloc.so.5     => /usr/lib/x86_64-linux-gnu/libhwloc.so.5 (0x00007f4e20779000)
+librt.so.1        => /lib/x86_64-linux-gnu/librt.so.1 (0x00007f4e20571000)
+libutil.so.1      => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007f4e2036e000)
+libnuma.so.1      => /usr/lib/x86_64-linux-gnu/libnuma.so.1 (0x00007f4e20163000)
+libltdl.so.7      => /usr/lib/x86_64-linux-gnu/libltdl.so.7 (0x00007f4e1ff59000)
+/lib64/ld-linux-x86-64.so.2 (0x00007f4e23bfb000)
+```

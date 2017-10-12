@@ -22,4 +22,8 @@ export NRV_MAKE=${NRV_SYSTEM_GIT_ROOT}/external/make/install/${NRV_MAKE_PLATFORM
 ### Python Argon Transformer relation
 Here's python ngraph argon transformer: https://github.com/NervanaSystems/argon-transformer
 
-It does  `from argon_sim import *` or `from argon_api import *`
+It does  `from argon_sim import *` or `from argon_api import *`. Here, `argon_sim` and `argon_api` comes from the `system` repository, located under `system/argon/python/argon_sim` and `system/argon/python/argon_api`. The python path needs to be properly setup before use.
+
+Q: how does python ngraph argon transformer deal with virtualenv? Using the same virtualenv builder?
+
+### 

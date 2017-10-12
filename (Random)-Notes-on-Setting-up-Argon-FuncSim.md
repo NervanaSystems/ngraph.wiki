@@ -18,6 +18,6 @@ export NRV_MAKE=${NRV_SYSTEM_GIT_ROOT}/external/make/install/${NRV_MAKE_PLATFORM
 
 ### How python installs
 
-That's strange, why do we need to manually set `PYTHONPATH`?
+
 
 ### 

@@ -1,1 +1,0 @@
-Migrated to: https://github.com/NervanaSystems/argon-transformer/wiki/Random-Notes-on-Setting-up-Argon-FuncSim

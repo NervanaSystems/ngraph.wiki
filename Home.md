@@ -2,7 +2,7 @@
 Welcome to Intel® nGraph™, an open source C++ library and
 compiler. This project enables modern compute platforms to run Deep
 Neural Network (DNN) models. It is framework-neutral and
-supports a variety of backendsfor Deep Learning (DL) frameworks.
+supports a variety of backends for Deep Learning (DL) frameworks.
 
 Additional information can be found in the
 [documentation](http://ngraph.nervanasys.com/index.html/).

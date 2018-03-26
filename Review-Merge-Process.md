@@ -9,7 +9,7 @@ Before a PR can be merged:
   * 3rd-party files.
     * These require pre-approval from validation.
 
-Merge process:
+Merge process (a.k.a. :frog: process):
 * The oldest mergeable PR is merged.
   * Use the squash merge option on the merge button
     * Comments may be edited if needed.
@@ -17,7 +17,7 @@ Merge process:
 * The PR branch is deleted.
 * Update the oldest fully-approved PR that CI has passed on to begin CI checking for the next merge.
 
-One component owner is designated _frog_ during normal weekday west-coast hours and 
+One component owner is designated :frog: during normal weekday west-coast hours and 
 * Monitors PRs,
 * Pings reviewers to review.
 * Pings submitters to address merge conflicts and review comments.

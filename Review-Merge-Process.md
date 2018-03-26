@@ -23,3 +23,6 @@ One component owner is designated _frog_ during normal weekday west-coast hours 
 * Pings submitters to address merge conflicts and review comments.
 * Announces and coordinates out-of-order merges.
   * Any component owner may move the merge process along if an out-of-order PR is not in the works.
+
+Tips:
+* You can set the `filter` on the Github Pulls requests page to `is:open status:success review:approved` to see a narrowed down list of merge candidates that are (mostly) ready to go.

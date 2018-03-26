@@ -9,7 +9,7 @@ Before a PR can be merged:
   * 3rd-party files.
     * These require pre-approval from validation.
 
-Merge process (a.k.a. :frog: process):
+Merge process (a.k.a. the :frog: process):
 * The oldest mergeable PR is merged.
   * Use the squash merge option on the merge button
     * Comments may be edited if needed.

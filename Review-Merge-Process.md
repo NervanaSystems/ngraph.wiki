@@ -17,7 +17,7 @@ Merge process (a.k.a. the :frog: process):
 * The PR branch is deleted.
 * Update the oldest fully-approved PR that CI has passed on to begin CI checking for the next merge.
 
-One component owner is designated :frog: during normal weekday west-coast hours and 
+One component owner is designated :frog: during normal weekday US west-coast hours and 
 * Monitors PRs,
 * Pings reviewers to review.
 * Pings submitters to address merge conflicts and review comments.

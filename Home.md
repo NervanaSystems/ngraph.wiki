@@ -5,7 +5,7 @@ Neural Network (DNN) models. It is framework-neutral and
 supports a variety of backends for Deep Learning (DL) frameworks.
 
 Additional information can be found in the
-[documentation](http://ngraph.nervanasys.com/index.html/).
+[documentation](http://ngraph.nervanasys.com/index.html/) and [papers and blogs](https://github.com/NervanaSystems/ngraph/wiki/About-nGraph).
 
 # Tested Platforms
 

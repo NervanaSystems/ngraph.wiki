@@ -11,6 +11,6 @@ Additional information can be found in the
 
 | Operating System | Tested Compiler | Tested Build Tool |
 | ---------------- | -------- | ---------- |
-| Ubuntu 16.04 | Clang 3.9 | CMake 3.5.1 + GNU Make |
+| Ubuntu 16.04 | Clang 6.0 | CMake 3.5.1 + GNU Make |
 | CentOS 7.4 | gcc 4.8 | CMake 3.4 + GNU Make |
 
